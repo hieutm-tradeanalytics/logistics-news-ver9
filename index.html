@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>LogisticsHub — Tin tức Logistics Việt Nam &amp; Quốc tế</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px}
+body{font-family:'Be Vietnam Pro','Segoe UI',sans-serif;background:#f2f2f2;color:#1d1d1b;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+.top-bar{background:#b80000}
+.top-inner{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;flex-shrink:0}
+.logo-icon{width:38px;height:38px;background:#fff;border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#b80000;flex-shrink:0}
+.logo-text{font-size:20px;font-weight:800;color:#fff}
+.logo-sub{font-size:10px;color:rgba(255,255,255,.75);font-weight:400;display:block;margin-top:1px}
+.top-right{display:flex;align-items:center;gap:10px}
+.s-wrap{position:relative}
+.s-input{padding:8px 36px 8px 14px;border:none;border-radius:5px;font-size:13px;font-family:inherit;background:rgba(255,255,255,.18);color:#fff;width:220px;outline:none;transition:background .2s}
+.s-input::placeholder{color:rgba(255,255,255,.6)}
+.s-input:focus{background:rgba(255,255,255,.28)}
+.s-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:#fff;cursor:pointer;font-size:15px;padding:0}
+.ref-btn{background:rgba(255,255,255,.18);border:none;color:#fff;padding:8px 16px;border-radius:5px;font-size:12px;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:700;transition:background .2s;white-space:nowrap}
+.ref-btn:hover{background:rgba(255,255,255,.3)}
+.spin{display:inline-block}
+.spin.go{animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ticker{background:#1d1d1b;display:flex;align-items:center;overflow:hidden;height:34px}
+.ticker-lbl{background:#333;padding:0 16px;height:100%;display:flex;align-items:center;font-size:11px;font-weight:700;color:rgba(255,255,255,.85);white-space:nowrap;flex-shrink:0;border-right:2px solid #b80000}
+.ticker-track{flex:1;overflow:hidden}
+.ticker-inner{display:inline-flex;white-space:nowrap;animation:scroll-x 90s linear infinite}
+.ticker-inner:hover{animation-play-state:paused}
+.t-item{padding:0 36px;font-size:12px;color:rgba(255,255,255,.88)}
+.t-item a:hover{color:#ffaaaa;text-decoration:none}
+.t-sep{color:#b80000;font-weight:900}
+@keyframes scroll-x{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.nav{background:#fff;border-bottom:3px solid #b80000;position:sticky;top:0;z-index:100;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;align-items:center}
+.n-tab{padding:14px 20px;border:none;background:none;font-size:14px;font-weight:600;font-family:inherit;color:#555;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .2s;white-space:nowrap}
+.n-tab:hover{color:#b80000}
+.n-tab.active{color:#b80000;border-bottom-color:#b80000;font-weight:700}
+.n-sep{width:1px;height:22px;background:#e0e0e0;margin:0 2px}
+.n-time{margin-left:auto;font-size:11px;color:#888;display:flex;align-items:center;gap:7px}
+.dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:blink 2s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.page{max-width:1280px;margin:0 auto;padding:24px 20px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid #e0e0e0}
+.sec-title{font-size:19px;font-weight:800;color:#1d1d1b;display:flex;align-items:center;gap:10px}
+.sec-bar{width:4px;height:22px;background:#b80000;border-radius:2px;flex-shrink:0}
+.sec-flag{width:22px;height:15px;border-radius:2px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;letter-spacing:.5px}
+.f-vn{background:#da251d}
+.f-int{background:#1a56db}
+.hero-wrap{margin-bottom:28px}
+.hero-card{background:#fff;border-radius:6px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;box-shadow:0 1px 5px rgba(0,0,0,.1);transition:box-shadow .2s,transform .2s}
+.hero-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.15);transform:translateY(-2px)}
+.h-img{aspect-ratio:16/9;overflow:hidden;background:#f0f0f0}
+.h-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.hero-card:hover .h-img img{transform:scale(1.04)}
+.h-body{padding:28px 26px;display:flex;flex-direction:column;justify-content:center}
+.h-cat{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#b80000;margin-bottom:12px}
+.h-title{font-size:21px;font-weight:800;line-height:1.35;color:#1d1d1b;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.h-title:hover{color:#b80000}
+.h-desc{font-size:13px;color:#555;line-height:1.65;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.h-meta{font-size:11px;color:#999;display:flex;gap:12px;flex-wrap:wrap}
+.h-src{font-weight:700;color:#b80000}
+.news-sec{margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.hero-card{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:box-shadow .2s,transform .2s;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 4px 14px rgba(0,0,0,.14);transform:translateY(-2px)}
+.c-thumb{aspect-ratio:16/9;overflow:hidden;background:#f0f0f0;flex-shrink:0}
+.c-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card:hover .c-thumb img{transform:scale(1.05)}
+.c-body{padding:14px 16px 15px;flex:1;display:flex;flex-direction:column}
+.c-src{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#b80000;margin-bottom:6px}
+.c-title{font-size:14px;font-weight:700;line-height:1.45;color:#1d1d1b;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1;margin-bottom:8px}
+.c-title:hover{color:#b80000}
+.c-foot{font-size:11px;color:#aaa;margin-top:auto;padding-top:8px;border-top:1px solid #f0f0f0;display:flex;justify-content:space-between}
+.c-foot-src{font-weight:600;color:#888}
+.see-more-row{display:flex;justify-content:center;margin-top:24px;margin-bottom:8px}
+.see-more-btn{background:#fff;border:2px solid #b80000;color:#b80000;padding:11px 32px;border-radius:5px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px}
+.see-more-btn:hover{background:#b80000;color:#fff}
+.skel{background:linear-gradient(90deg,#eee 25%,#e0e0e0 50%,#eee 75%);background-size:400% 100%;animation:shimmer 1.5s infinite;border-radius:4px}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.skel-img{height:150px;border-radius:6px 6px 0 0}
+.skel-ln{height:13px;margin:14px 14px 8px}
+.skel-ln.s{width:65%;height:10px;margin:0 14px 14px}
+.skel-card{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.empty{grid-column:1/-1;background:#fff;border-radius:6px;padding:52px 24px;text-align:center;border:2px dashed #e0e0e0}
+.empty-ico{font-size:36px;margin-bottom:12px}
+.empty-msg{font-size:14px;font-weight:600;color:#999}
+.empty-sub{font-size:12px;color:#bbb;margin-top:6px}
+.s-banner{background:#fff;border-left:4px solid #b80000;padding:14px 18px;margin-bottom:24px;border-radius:0 6px 6px 0;font-size:13px;color:#555}
+.s-banner strong{color:#b80000}
+.footer{background:#1d1d1b;color:rgba(255,255,255,.55);text-align:center;padding:22px 20px;font-size:12px;margin-top:52px}
+.toast{position:fixed;bottom:24px;right:24px;z-index:999;background:#1d1d1b;color:#fff;padding:11px 18px;border-radius:6px;font-size:13px;font-weight:600;opacity:0;transform:translateY(16px);transition:all .3s;pointer-events:none;max-width:300px}
+.toast.show{opacity:1;transform:none}
+.pbar{position:fixed;top:0;left:0;height:3px;background:#b80000;transition:width .3s;z-index:9999;width:0}
+</style>
+</head>
+<body>
+<div class="pbar" id="pbar"></div>
+
+<div class="top-bar">
+  <div class="top-inner">
+    <a href="#" class="logo" onclick="goTab('all');return false">
+      <div class="logo-icon">LH</div>
+      <div>
+        <div class="logo-text">LogisticsHub</div>
+        <span class="logo-sub">Tin tức Logistics Việt Nam &amp; Quốc tế</span>
+      </div>
+    </a>
+    <div class="top-right">
+      <div class="s-wrap">
+        <input class="s-input" id="sInput" type="text" placeholder="Tìm kiếm tin tức…" oninput="doSearch(this.value)"/>
+        <button class="s-btn" aria-label="Tìm">&#128269;</button>
+      </div>
+      <button class="ref-btn" onclick="doRefresh()">
+        <span class="spin" id="spinIco">&#8635;</span> Làm mới
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-lbl" id="tickLbl"></div>
+  <div class="ticker-track">
+    <div class="ticker-inner" id="tickInner">
+      <span class="t-item">Đang tải tin tức…</span>
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nav-inner">
+    <button class="n-tab active" id="nAll"  onclick="goTab('all')">Tất cả</button>
+    <div class="n-sep"></div>
+    <button class="n-tab"        id="nVN"   onclick="goTab('vn')">Tin Việt Nam</button>
+    <div class="n-sep"></div>
+    <button class="n-tab"        id="nINT"  onclick="goTab('int')">Tin Quốc tế</button>
+    <div class="n-time">
+      <span class="dot"></span>
+      <span id="updateLbl">Đang tải…</span>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+  <div id="panelSearch" style="display:none">
+    <div class="s-banner" id="sBanner"></div>
+    <div class="grid" id="gSearch"></div>
+  </div>
+
+  <div id="panelAll">
+    <div class="news-sec">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-bar"></span><span class="sec-flag f-vn">VN</span>Tin Việt Nam</div>
+      </div>
+      <div class="hero-wrap" id="heroVN_a"></div>
+      <div class="grid" id="gVN_a"></div>
+      <div class="see-more-row">
+        <button class="see-more-btn" onclick="goTab('vn')">Xem thêm tin Việt Nam &nbsp;&#8594;</button>
+      </div>
+    </div>
+    <div class="news-sec">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-bar"></span><span class="sec-flag f-int">INT</span>Tin Quốc tế</div>
+      </div>
+      <div class="hero-wrap" id="heroINT_a"></div>
+      <div class="grid" id="gINT_a"></div>
+      <div class="see-more-row">
+        <button class="see-more-btn" onclick="goTab('int')">Xem thêm tin Quốc tế &nbsp;&#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="panelVN" style="display:none">
+    <div class="news-sec">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-bar"></span><span class="sec-flag f-vn">VN</span>Tin Việt Nam</div>
+      </div>
+      <div class="hero-wrap" id="heroVN_t"></div>
+      <div class="grid" id="gVN_t"></div>
+    </div>
+  </div>
+
+  <div id="panelINT" style="display:none">
+    <div class="news-sec">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-bar"></span><span class="sec-flag f-int">INT</span>Tin Quốc tế</div>
+      </div>
+      <div class="hero-wrap" id="heroINT_t"></div>
+      <div class="grid" id="gINT_t"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">© 2026 LogisticsHub — Tổng hợp tin tức từ các nguồn uy tín.</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   LOGO SVG THEO TỪNG NGUỒN — fallback khi bài không có ảnh
+═══════════════════════════════════════════════════════════ */
+function makeLogo(abbr, bg, fg) {
+  return 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">' +
+    '<rect width="480" height="270" fill="' + bg + '"/>' +
+    '<text x="240" y="165" text-anchor="middle" dominant-baseline="middle" ' +
+    'font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="88" fill="' + fg + '">' + abbr + '</text>' +
+    '</svg>'
+  );
+}
+
+const LOGO_LH = makeLogo('LH', '#b80000', '#ffffff');
+
+// Bảng logo màu sắc đặc trưng cho từng nguồn
+const SRC_LOGO = {
+  'VLA':                makeLogo('VLA',  '#004a99', '#ffffff'),
+  'VLR':                makeLogo('VLR',  '#e85d00', '#ffffff'),
+  'Logistics Viet Nam': makeLogo('LVN',  '#b80000', '#ffffff'),
+  'Logistics Việt Nam': makeLogo('LVN',  '#b80000', '#ffffff'),
+  'ALS Logistics':      makeLogo('ALS',  '#1a3a6a', '#ffffff'),
+  'The Loadstar':       makeLogo('TLS',  '#1d4ed8', '#ffffff'),
+  'Logistics Mgmt':     makeLogo('LM',   '#1e3a5f', '#ffffff'),
+  'Asia Cargo News':    makeLogo('ACN',  '#c41e3a', '#ffffff'),
+  'FreightWaves':       makeLogo('FW',   '#e65c00', '#ffffff'),
+  'Nikkei Asia':        makeLogo('NK',   '#d0021b', '#ffffff'),
+  'BBC News':           makeLogo('BBC',  '#bb1919', '#ffffff'),
+};
+
+function srcLogo(name) { return SRC_LOGO[name] || LOGO_LH; }
+
+/* ═══════════════════════════════════════════════════════════
+   NGUỒN TIN — cập nhật theo yêu cầu
+   extraUrls: thêm URL phụ cho cùng nguồn
+═══════════════════════════════════════════════════════════ */
+const SRC = {
+  vn: [
+    {
+      n: 'VLA',
+      url: 'https://vla.com.vn/chuyen-muc/tin-tuc/tin-nganh/',
+      rss: 'https://vla.com.vn/feed/',
+    },
+    {
+      n: 'VLR',
+      url: 'https://vlr.vn/thoi-su-logistics',
+      rss: 'https://vlr.vn/feed/',
+    },
+    {
+      n: 'Logistics Việt Nam',
+      url: 'https://logistics.gov.vn/dich-vu-logistics/',
+      rss: 'https://logistics.gov.vn/feed/',
+      extraUrls: [
+        'https://logistics.gov.vn/ha-tang/',
+        'https://logistics.gov.vn/doanh-nghiep/',
+        'https://logistics.gov.vn/nganh-hangthi-truong/',
+        'https://logistics.gov.vn/chinh-sach/',
+      ],
+    },
+    {
+      n: 'ALS Logistics',
+      url: 'https://als.com.vn/tin-tuc',
+      rss: 'https://als.com.vn/feed/',
+    },
+  ],
+  int: [
+    {
+      n: 'The Loadstar',
+      url: 'https://theloadstar.com/main-news/',
+      rss: 'https://theloadstar.com/feed/',
+    },
+    {
+      n: 'Logistics Mgmt',
+      url: 'https://www.logisticsmgmt.com/topic/category/logistics',
+      rss: 'https://www.logisticsmgmt.com/rss/all',
+      extraUrls: [
+        'https://www.logisticsmgmt.com/topic/category/transportation',
+      ],
+    },
+    {
+      n: 'Asia Cargo News',
+      url: 'https://www.asiacargonews.com/',
+    },
+    {
+      n: 'FreightWaves',
+      url: 'https://www.freightwaves.com/',
+      rss: 'https://www.freightwaves.com/feed',
+    },
+    {
+      n: 'Nikkei Asia',
+      url: 'https://asia.nikkei.com/business/transportation',
+    },
+    {
+      n: 'BBC News',
+      url: 'https://www.bbc.com/news/topics/cvp9173z195t',
+      rss: 'https://feeds.bbci.co.uk/news/topics/cvp9173z195t/rss.xml',
+    },
+  ],
+};
+
+/* ═══════════════════════════════════════════════════════════
+   CACHE
+═══════════════════════════════════════════════════════════ */
+const CK  = 'lh9_d';
+const CTS = 'lh9_ts';
+const MAX_CACHE_MS = 60 * 60 * 1000;
+
+/* ═══════════════════════════════════════════════════════════
+   STORE
+═══════════════════════════════════════════════════════════ */
+let S = { vn: [], int: [] };
+let currentTab = 'all';
+
+/* ═══════════════════════════════════════════════════════════
+   PROXY POOL — 4 proxy song song
+═══════════════════════════════════════════════════════════ */
+const E = encodeURIComponent;
+function cb() { return Math.floor(Date.now() / (15 * 60 * 1000)); }
+function pGet(url)      { return 'https://api.allorigins.win/get?url=' + E(url) + '&_=' + cb(); }
+function pCors(url)     { return 'https://corsproxy.io/?url=' + E(url); }
+function pCodetabs(url) { return 'https://api.codetabs.com/v1/proxy?quest=' + E(url); }
+function pThing(url)    { return 'https://thingproxy.freeboard.io/fetch/' + url; }
+function pR2J(rss)      { return 'https://api.rss2json.com/v1/api.json?rss_url=' + E(rss) + '&count=30&_=' + cb(); }
+
+function tFetch(url, ms) {
+  return new Promise(function(res, rej) {
+    var ctrl = new AbortController();
+    var tid  = setTimeout(function() { ctrl.abort(); rej(new Error('timeout')); }, ms);
+    fetch(url, { signal: ctrl.signal })
+      .then(function(r) { clearTimeout(tid); res(r); })
+      .catch(function(e) { clearTimeout(tid); rej(e); });
+  });
+}
+
+async function getHTML(url) {
+  var attempts = [
+    tFetch(pGet(url), 12000)
+      .then(function(r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function(j) { var c = j.contents || ''; if (c.length < 200) throw 0; return c; }),
+    tFetch(pCors(url), 13000)
+      .then(function(r) { return r.ok ? r.text() : Promise.reject(r.status); })
+      .then(function(t) { if (t.length < 200) throw 0; return t; }),
+    tFetch(pCodetabs(url), 13000)
+      .then(function(r) { return r.ok ? r.text() : Promise.reject(r.status); })
+      .then(function(t) { if (t.length < 200) throw 0; return t; }),
+    tFetch(pThing(url), 14000)
+      .then(function(r) { return r.ok ? r.text() : Promise.reject(r.status); })
+      .then(function(t) { if (t.length < 200) throw 0; return t; }),
+  ];
+  try { return await Promise.any(attempts); } catch (_) { return ''; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TIỆN ÍCH XỬ LÝ ẢNH — mở rộng toàn diện
+═══════════════════════════════════════════════════════════ */
+function fixImg(s) {
+  s = (s || '').trim();
+  if (!s || s === 'undefined' || s.startsWith('data:') || s.length < 12) return '';
+  // Bỏ tracking pixel: URL có w=1 hoặc h=1
+  if (/[?&](w|width|h|height)=[12](&|$)/i.test(s)) return '';
+  return s;
+}
+
+// Lấy TẤT CẢ ảnh từ chuỗi HTML thô — xử lý nhiều dạng lazy-load
+function gImgAll(html) {
+  var imgs = [];
+  var re = /<img([^>]+)>/gi;
+  var tag;
+  while ((tag = re.exec(html || '')) !== null) {
+    var attrs = tag[1];
+    // Thứ tự ưu tiên từ cao đến thấp
+    var src = fixImg(
+      (attrs.match(/data-lazy-src=["']([^"']+)["']/i) ||
+       attrs.match(/data-original=["']([^"']+)["']/i) ||
+       attrs.match(/data-src=["']([^"']+)["']/i) ||
+       attrs.match(/data-bg=["']([^"']+)["']/i) ||
+       attrs.match(/\bsrc=["']([^"']+)["']/i) || [])[1] || ''
+    );
+    if (src) imgs.push(src);
+    // srcset: lấy URL đầu tiên
+    var ssMatch = attrs.match(/\bsrcset=["']([^"']+)["']/i) || attrs.match(/\bdata-srcset=["']([^"']+)["']/i);
+    if (ssMatch) {
+      var first = fixImg((ssMatch[1].split(',')[0] || '').split(/\s+/)[0]);
+      if (first && imgs.indexOf(first) < 0) imgs.push(first);
+    }
+  }
+  return imgs;
+}
+
+// Tìm ảnh toàn diện trong phần tử DOM
+function findImgInEl(el) {
+  if (!el) return '';
+  var candidates = [];
+
+  // 1. img tags — ưu tiên lazy-load attrs
+  var imgEls = el.querySelectorAll('img');
+  imgEls.forEach(function(img) {
+    var src = fixImg(
+      img.getAttribute('data-lazy-src') ||
+      img.getAttribute('data-original') ||
+      img.getAttribute('data-src') ||
+      img.getAttribute('data-bg') ||
+      img.getAttribute('src') || ''
+    );
+    if (src) candidates.push(src);
+    // srcset
+    var ss = img.getAttribute('srcset') || img.getAttribute('data-srcset') || '';
+    if (ss) {
+      var f = fixImg((ss.split(',')[0] || '').split(/\s+/)[0]);
+      if (f) candidates.push(f);
+    }
+  });
+  if (candidates.length) return candidates[Math.floor(Math.random() * candidates.length)];
+
+  // 2. picture > source
+  el.querySelectorAll('picture source').forEach(function(src) {
+    var ss = src.getAttribute('srcset') || '';
+    var f = fixImg((ss.split(',')[0] || '').split(/\s+/)[0]);
+    if (f) candidates.push(f);
+  });
+  if (candidates.length) return candidates[Math.floor(Math.random() * candidates.length)];
+
+  // 3. CSS background-image inline
+  el.querySelectorAll('[style]').forEach(function(el2) {
+    var style = el2.getAttribute('style') || '';
+    if (style.indexOf('background') < 0) return;
+    var m = style.match(/url\(['"]?([^'"()]+)['"]?\)/);
+    if (m) { var src = fixImg(m[1]); if (src) candidates.push(src); }
+  });
+  if (candidates.length) return candidates[Math.floor(Math.random() * candidates.length)];
+
+  // 4. data-bg, data-image trên bất kỳ element
+  el.querySelectorAll('[data-bg],[data-image],[data-background-image],[data-thumb]').forEach(function(el2) {
+    var src = fixImg(
+      el2.getAttribute('data-bg') ||
+      el2.getAttribute('data-image') ||
+      el2.getAttribute('data-background-image') ||
+      el2.getAttribute('data-thumb') || ''
+    );
+    if (src) candidates.push(src);
+  });
+  return candidates.length ? candidates[Math.floor(Math.random() * candidates.length)] : '';
+}
+
+// Lấy og:image / twitter:image từ head trang
+function getPageOgImg(doc) {
+  var selectors = [
+    'meta[property="og:image"]',
+    'meta[name="og:image"]',
+    'meta[property="twitter:image"]',
+    'meta[name="twitter:image"]',
+    'meta[itemprop="image"]',
+  ];
+  for (var i = 0; i < selectors.length; i++) {
+    var m = doc.querySelector(selectors[i]);
+    var c = fixImg((m && (m.getAttribute('content') || m.getAttribute('value'))) || '');
+    if (c) return c;
+  }
+  return '';
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LỌC NĂM 2026 — chỉ giữ tin từ 01/01/2026 trở đi
+═══════════════════════════════════════════════════════════ */
+var START_2026 = new Date('2026-01-01T00:00:00Z').getTime();
+
+function is2026(dateStr) {
+  if (!dateStr) return true; // Không xác định ngày → giữ lại
+  var d = new Date(dateStr);
+  if (isNaN(d)) return true;
+  return d.getTime() >= START_2026;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RSS QUA rss2json
+═══════════════════════════════════════════════════════════ */
+async function rssViaR2J(rssUrl, name) {
+  try {
+    var r = await tFetch(pR2J(rssUrl), 10000);
+    var d = await r.json();
+    if (d.status !== 'ok' || !d.items || !d.items.length) return null;
+    var items = d.items.map(function(it) {
+      var contentHtml = it.description || it.content || '';
+      var imgs = gImgAll(contentHtml);
+      var randImg = imgs.length ? imgs[Math.floor(Math.random() * imgs.length)] : '';
+      var image = fixImg(
+        it.thumbnail ||
+        (it.enclosure && it.enclosure.link) ||
+        randImg || ''
+      );
+      return {
+        title:  san(it.title || ''),
+        link:   it.link || it.guid || '',
+        desc:   san(contentHtml).slice(0, 220),
+        date:   it.pubDate || it.created || '',
+        image:  image,
+        source: name,
+      };
+    });
+    return items
+      .filter(function(a) { return a.title.length > 5 && a.link.startsWith('http'); })
+      .filter(function(a) { return is2026(a.date); });
+  } catch (_) { return null; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PARSE XML — fallback khi rss2json thất bại
+═══════════════════════════════════════════════════════════ */
+function parseXML(txt, name) {
+  if (!txt || txt.length < 100) return null;
+  var doc;
+  try {
+    doc = new DOMParser().parseFromString(txt, 'application/xml');
+    if (doc.querySelector('parseerror,parsererror')) throw 0;
+  } catch (_) {
+    try { doc = new DOMParser().parseFromString(txt, 'text/html'); }
+    catch (__) { return null; }
+  }
+  var srcTitle = (doc.querySelector('channel>title,feed>title') || {}).textContent || '';
+  var items    = doc.querySelectorAll('item,entry');
+  if (!items.length) return null;
+  return Array.from(items).slice(0, 30).map(function(it) {
+    var title  = san((it.querySelector('title') || {}).textContent || '');
+    var lnk    = it.querySelector('link');
+    var link   = ((lnk && lnk.textContent) || '').trim() || (lnk && lnk.getAttribute('href')) || '';
+    var dEl    = it.querySelector('description,summary,content');
+    var contentHtml = (dEl && dEl.textContent) || '';
+    var desc   = san(contentHtml).slice(0, 220);
+    var dateEl = it.querySelector('pubDate,published,updated');
+    var date   = ((dateEl && dateEl.textContent) || '').trim();
+    var encl   = it.querySelector('enclosure');
+    var enclUrl = (encl && encl.getAttribute('url')) || '';
+    var mediaEl = it.querySelector('media\\:thumbnail,media\\:content');
+    var media   = (mediaEl && mediaEl.getAttribute('url')) || '';
+    var imgs    = gImgAll(contentHtml);
+    var randImg = imgs.length ? imgs[Math.floor(Math.random() * imgs.length)] : '';
+    return {
+      title:  title,
+      link:   link.startsWith('http') ? link : '',
+      desc:   desc,
+      date:   date,
+      image:  fixImg(enclUrl || media || randImg || ''),
+      source: name || san(srcTitle),
+    };
+  })
+  .filter(function(a) { return a.title.length > 5 && a.link.startsWith('http'); })
+  .filter(function(a) { return is2026(a.date); });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SMART LINK EXTRACT — cải tiến mạnh
+   Điểm mới:
+   1. So sánh độ sâu URL với trang đang scrape (lọc tab/chuyên mục)
+   2. Tìm ảnh toàn diện: img, picture, CSS bg, data attrs
+   3. Fallback og:image của trang khi container không có ảnh
+   4. Lọc năm 2026
+═══════════════════════════════════════════════════════════ */
+function extract(html, pageUrl, name) {
+  if (!html || html.length < 300) return [];
+  var doc = new DOMParser().parseFromString(html, 'text/html');
+
+  // Lấy og:image trang (dùng làm fallback)
+  var pageOgImg = getPageOgImg(doc);
+
+  // Xoá vùng nhiễu
+  [
+    'script', 'style', 'noscript', 'iframe',
+    'nav', 'header', 'footer', 'aside',
+    '.nav', '.navigation', '.menu', '.header', '.footer', '.sidebar',
+    '.widget', '.breadcrumb', '.pagination', '.tags', '.social',
+    '.share', '.comment', '.ad', '.advertisement', '.cookie',
+    '.popup', '.banner', '.subscribe', '.newsletter', '.related',
+    '#nav', '#header', '#footer', '#sidebar', '#menu',
+    '[role="navigation"]', '[role="banner"]', '[role="contentinfo"]',
+  ].forEach(function(s) {
+    try { doc.querySelectorAll(s).forEach(function(el) { el.remove(); }); } catch (_) {}
+  });
+
+  var origin = '', pagePathDepth = 0;
+  try {
+    var u = new URL(pageUrl);
+    origin = u.origin;
+    pagePathDepth = u.pathname.split('/').filter(Boolean).length;
+  } catch (_) {}
+
+  // Từ điều hướng phổ biến
+  var NAV_RE = /^(home|about|contact|login|register|sign\s*up|subscribe|search|menu|tags?|category|categories|archive|privacy|terms|sitemap|rss|feed|\d{1,3}|\d{4}|trang\s*ch[uủ]|li[eê]n\s*h[eệ]|gi[oớ]i\s*thi[eệ]u|[dđ][aă]ng\s*nh[aậ]p|[dđ][aă]ng\s*k[yý]|t[aấ]t\s*c[aả]|xem\s*th[eê]m|[dđ][oọ]c\s*th[eê]m|tìm\s*hi[eể]u.*|v[eề]\s*ch[uú]ng\s*tôi|d[iị]ch\s*v[uụ]|h[oỗ]\s*tr[oợ]|thông\s*tin$|chính\s*sách|[dđ]i[eề]u\s*kho[aả]n|b[aả]o\s*m[aậ]t)$/i;
+
+  // Pattern URL chuyên mục rõ ràng
+  var CAT_URL_RE = /\/(category|categories|tag|tags|author|topics?|chuyen-muc|danh-muc|chu-de|section|archive|page|thuong-hieu|giao-thuong|van-tai|kho-van|cong-nghe)\/?(\?.*)?$/i;
+
+  var seen    = new Set();
+  var results = [];
+
+  doc.querySelectorAll('a[href]').forEach(function(a) {
+    var raw = (a.textContent || '').replace(/\s+/g, ' ').trim();
+    if (raw.length < 12 || raw.length > 320) return;
+    if (NAV_RE.test(raw)) return;
+
+    var href = (a.getAttribute('href') || '').trim();
+    if (!href || href === '#' || href.startsWith('javascript:') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+    if (href.startsWith('/'))  href = origin + href;
+    if (href.startsWith('//')) href = 'https:' + href;
+    if (!href.startsWith('http')) return;
+
+    // Chỉ cùng domain
+    try { if (origin && new URL(href).origin !== origin) return; } catch (_) { return; }
+
+    var path;
+    try { path = new URL(href).pathname; } catch (_) { return; }
+    if (!path || path === '/') return;
+
+    // Bỏ URL chuyên mục rõ ràng
+    if (CAT_URL_RE.test(path)) return;
+
+    var segments = path.split('/').filter(Boolean);
+
+    // *** CORE FIX: link bài viết phải sâu hơn trang đang scrape ***
+    // vlr.vn/thoi-su-logistics (depth=1) → chỉ nhận link depth >= 2
+    // logistics.gov.vn/dich-vu-logistics/ (depth=1) → chỉ nhận link depth >= 2
+    if (segments.length <= pagePathDepth) {
+      // Ngoại lệ: có số ID dài (>= 4 chữ số) trong path = link bài viết rút gọn
+      var hasArticleId = segments.some(function(s) { return /\d{4,}/.test(s); });
+      if (!hasArticleId) return;
+    }
+
+    if (seen.has(href)) return;
+    seen.add(href);
+
+    // Tìm container bài viết gần nhất
+    var ctr = a.closest(
+      'article,[class*=item],[class*=post],[class*=card],[class*=news],[class*=entry],[class*=story],li'
+    ) || (a.parentElement && a.parentElement.parentElement) || a.parentElement;
+
+    // Tìm ảnh toàn diện
+    var image = findImgInEl(ctr);
+    // Fallback: og:image của trang
+    if (!image) image = pageOgImg;
+
+    // Ngày
+    var tEl = ctr && ctr.querySelector('time,[class*=date],[class*=time],[datetime]');
+    var date = (
+      (tEl && (tEl.getAttribute('datetime') || tEl.getAttribute('content') || san(tEl.textContent))) || ''
+    ).slice(0, 30);
+
+    // Mô tả
+    var dEl = ctr && ctr.querySelector('p,[class*=desc],[class*=excerpt],[class*=summary],[class*=intro],[class*=lead]');
+    var desc = san((dEl && dEl.textContent) || '').slice(0, 200);
+
+    var score = (image ? 3 : 0) + (date ? 2 : 0) + (desc ? 1 : 0) + Math.min(raw.length / 60, 2);
+    results.push({ title: raw, link: href, source: name, image: image, date: date, desc: desc, _score: score });
+  });
+
+  results.sort(function(a, b) { return b._score - a._score; });
+  return results
+    .slice(0, 25)
+    .filter(function(a) { return is2026(a.date) || !a.date; });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FETCH MỘT NGUỒN — RSS ưu tiên, HTML fallback
+   Hỗ trợ extraUrls
+═══════════════════════════════════════════════════════════ */
+async function fetchSrc(src) {
+  // 1. RSS → rss2json
+  if (src.rss) {
+    var r = await rssViaR2J(src.rss, src.n);
+    if (r && r.length >= 2) return r;
+    // Fallback XML thô
+    var rawXml = await getHTML(src.rss);
+    if (rawXml) {
+      var p = parseXML(rawXml, src.n);
+      if (p && p.length >= 2) return p;
+    }
+  }
+
+  // 2. HTML scrape — tất cả URL (chính + phụ)
+  var allUrls = [src.url].concat(src.extraUrls || []);
+  var htmlResults = await Promise.allSettled(
+    allUrls.map(function(u) {
+      return getHTML(u).then(function(h) { return h ? extract(h, u, src.n) : []; });
+    })
+  );
+
+  var items = [];
+  htmlResults.forEach(function(rr) {
+    if (rr.status === 'fulfilled') items = items.concat(rr.value);
+  });
+
+  // Dedup trong cùng nguồn
+  var seenLinks = new Set();
+  return items.filter(function(a) {
+    if (seenLinks.has(a.link)) return false;
+    seenLinks.add(a.link); return true;
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   INTERLEAVE — round-robin lấy đa dạng từ các nguồn
+═══════════════════════════════════════════════════════════ */
+function interleave(articles) {
+  var bySrc = {};
+  articles.forEach(function(a) {
+    if (!bySrc[a.source]) bySrc[a.source] = [];
+    bySrc[a.source].push(a);
+  });
+  // Sort từng nguồn mới nhất trước
+  Object.values(bySrc).forEach(function(arr) {
+    arr.sort(function(a, b) { return new Date(b.date || 0) - new Date(a.date || 0); });
+  });
+  var queues = Object.values(bySrc);
+  var out = [];
+  while (queues.some(function(q) { return q.length > 0; })) {
+    queues.forEach(function(q) { if (q.length) out.push(q.shift()); });
+  }
+  return out;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DEDUP toàn cục theo tiêu đề
+═══════════════════════════════════════════════════════════ */
+function dedup(arr) {
+  var seen = new Set();
+  return arr.filter(function(a) {
+    var k = (a.title || '').slice(0, 70);
+    if (!k || seen.has(k)) return false;
+    seen.add(k); return true;
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SORT TOÀN CỤC — mới nhất lên đầu
+   Bài không có ngày → xuống cuối
+═══════════════════════════════════════════════════════════ */
+function sortByDate(arr) {
+  return arr.slice().sort(function(a, b) {
+    var da = a.date ? new Date(a.date) : null;
+    var db = b.date ? new Date(b.date) : null;
+    var va = da && !isNaN(da) ? da.getTime() : 0;
+    var vb = db && !isNaN(db) ? db.getTime() : 0;
+    return vb - va;
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LOAD ALL
+═══════════════════════════════════════════════════════════ */
+async function loadAll() {
+  progress(10);
+  showSkels();
+
+  var all = SRC.vn.concat(SRC.int);
+  var results = await Promise.allSettled(all.map(function(s) { return fetchSrc(s); }));
+
+  progress(80);
+
+  var vnItems = [], intItems = [];
+  results.forEach(function(r, i) {
+    var items = (r.status === 'fulfilled' ? r.value : []) || [];
+    if (i < SRC.vn.length) vnItems = vnItems.concat(items);
+    else                   intItems = intItems.concat(items);
+  });
+
+  // Interleave → dedup → sort toàn cục mới nhất lên đầu
+  var newVN  = sortByDate(dedup(interleave(vnItems)));
+  var newINT = sortByDate(dedup(interleave(intItems)));
+
+  if (newVN.length)  S.vn  = newVN;
+  if (newINT.length) S.int = newINT;
+
+  try {
+    localStorage.setItem(CK,  JSON.stringify(S));
+    localStorage.setItem(CTS, String(Date.now()));
+  } catch (_) {}
+
+  progress(100);
+  renderAll();
+  buildTicker();
+
+  var now = new Date();
+  $('updateLbl').textContent = 'Cập nhật: ' + now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+
+  var total = S.vn.length + S.int.length;
+  toast(total > 0
+    ? '✓ Đã tải ' + total + ' bài (VN: ' + S.vn.length + ' | QT: ' + S.int.length + ')'
+    : '⚠ Không tải được tin — kiểm tra kết nối');
+
+  setTimeout(function() { progress(0); }, 600);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   KHỞI TẠO
+═══════════════════════════════════════════════════════════ */
+(function init() {
+  $('tickLbl').textContent = new Date().toLocaleDateString('vi-VN', {
+    weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric'
+  });
+  try {
+    var raw = localStorage.getItem(CK);
+    var ts  = parseInt(localStorage.getItem(CTS) || '0');
+    if (raw && (Date.now() - ts) < MAX_CACHE_MS) {
+      S = JSON.parse(raw);
+      renderAll();
+      buildTicker();
+      $('updateLbl').textContent = 'Cache: ' + new Date(ts).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+    }
+  } catch (_) {}
+  loadAll();
+  setInterval(loadAll, 30 * 60 * 1000);
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   RENDER
+═══════════════════════════════════════════════════════════ */
+function renderAll() {
+  var vn = S.vn, ii = S.int;
+  renderHero('heroVN_a',  vn[0],          'vn');
+  renderGrid('gVN_a',     vn.slice(1, 7), 'vn');
+  renderHero('heroINT_a', ii[0],          'int');
+  renderGrid('gINT_a',    ii.slice(1, 7), 'int');
+  renderHero('heroVN_t',  vn[0],          'vn');
+  renderGrid('gVN_t',     vn.slice(1, 30),'vn');
+  renderHero('heroINT_t', ii[0],          'int');
+  renderGrid('gINT_t',    ii.slice(1, 30),'int');
+}
+
+// Lấy thumbnail cho bài viết: ảnh bài → logo nguồn → logo LH
+function getThumb(art) {
+  return (art && art.image) || srcLogo(art && art.source) || LOGO_LH;
+}
+
+function renderHero(id, art, type) {
+  var el = $(id);
+  if (!el) return;
+  if (!art) { el.innerHTML = ''; return; }
+  var cat    = type === 'vn' ? 'TIN VIỆT NAM' : 'TIN QUỐC TẾ';
+  var thumb  = getThumb(art);
+  var fallbk = esc(srcLogo(art.source));
+  el.innerHTML =
+    '<a href="' + esc(art.link) + '" target="_blank" rel="noopener" class="hero-card">' +
+    '<div class="h-img"><img src="' + esc(thumb) + '" alt="" loading="lazy" onerror="this.src=\'' + fallbk + '\'"></div>' +
+    '<div class="h-body">' +
+    '<div class="h-cat">' + cat + '</div>' +
+    '<div class="h-title">' + esc(art.title) + '</div>' +
+    '<div class="h-desc">' + (esc(art.desc) || 'Nhấp để đọc toàn bộ…') + '</div>' +
+    '<div class="h-meta"><span class="h-src">' + esc(art.source) + '</span><span>' + fmtDate(art.date) + '</span></div>' +
+    '</div></a>';
+}
+
+function renderGrid(id, arts, type) {
+  var el = $(id);
+  if (!el) return;
+  if (!arts || !arts.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-ico">' + (type === 'vn' ? '📰' : '🌐') + '</div>' +
+      '<div class="empty-msg">Chưa có dữ liệu</div>' +
+      '<div class="empty-sub">Nhấn "Làm mới" để tải tin tức</div></div>';
+    return;
+  }
+  el.innerHTML = arts.map(function(a) {
+    var thumb  = getThumb(a);
+    var fallbk = esc(srcLogo(a.source));
+    return '<a href="' + esc(a.link) + '" target="_blank" rel="noopener" class="card">' +
+      '<div class="c-thumb"><img src="' + esc(thumb) + '" alt="" loading="lazy" onerror="this.src=\'' + fallbk + '\'"></div>' +
+      '<div class="c-body">' +
+      '<div class="c-src">' + esc(a.source) + '</div>' +
+      '<div class="c-title">' + esc(a.title) + '</div>' +
+      '<div class="c-foot"><span class="c-foot-src">' + esc(a.source) + '</span><span>' + fmtDate(a.date) + '</span></div>' +
+      '</div></a>';
+  }).join('');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TICKER
+═══════════════════════════════════════════════════════════ */
+function buildTicker() {
+  var pool = S.vn.slice(0, 8).concat(S.int.slice(0, 8));
+  if (!pool.length) return;
+  var html = pool.concat(pool).map(function(a) {
+    return '<span class="t-item"><a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.title.slice(0, 90)) + '</a></span><span class="t-sep"> ● </span>';
+  }).join('');
+  $('tickInner').innerHTML = html;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SKELETON
+═══════════════════════════════════════════════════════════ */
+function showSkels() {
+  var h = Array(6).fill(0).map(function() {
+    return '<div class="skel-card"><div class="skel skel-img"></div><div class="skel skel-ln"></div><div class="skel skel-ln"></div><div class="skel skel-ln s"></div></div>';
+  }).join('');
+  ['gVN_a', 'gINT_a', 'gVN_t', 'gINT_t'].forEach(function(id) {
+    var el = $(id); if (el) el.innerHTML = h;
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CHUYỂN TAB
+═══════════════════════════════════════════════════════════ */
+function goTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.n-tab').forEach(function(b) { b.classList.remove('active'); });
+  var map = { all: 'nAll', vn: 'nVN', int: 'nINT' };
+  if (map[tab]) { var nb = $(map[tab]); if (nb) nb.classList.add('active'); }
+  ['panelAll', 'panelVN', 'panelINT', 'panelSearch'].forEach(function(id) {
+    var el = $(id); if (el) el.style.display = 'none';
+  });
+  var pmap = { all: 'panelAll', vn: 'panelVN', int: 'panelINT' };
+  var target = $(pmap[tab] || 'panelAll');
+  if (target) target.style.display = '';
+  $('sInput').value = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TÌM KIẾM
+═══════════════════════════════════════════════════════════ */
+function doSearch(q) {
+  q = q.trim();
+  if (!q) {
+    $('panelSearch').style.display = 'none';
+    var pmap = { all: 'panelAll', vn: 'panelVN', int: 'panelINT' };
+    var target = $(pmap[currentTab] || 'panelAll');
+    if (target) target.style.display = '';
+    return;
+  }
+  var low  = q.toLowerCase();
+  var hits = S.vn.concat(S.int).filter(function(a) {
+    return a.title.toLowerCase().indexOf(low) >= 0 || a.desc.toLowerCase().indexOf(low) >= 0;
+  });
+  $('sBanner').innerHTML = 'Tìm kiếm "<strong>' + esc(q) + '</strong>" — tìm thấy <strong>' + hits.length + '</strong> kết quả';
+  renderGrid('gSearch', hits.slice(0, 18), 'all');
+  ['panelAll', 'panelVN', 'panelINT'].forEach(function(id) { var el = $(id); if (el) el.style.display = 'none'; });
+  $('panelSearch').style.display = '';
+}
+
+/* ═══════════════════════════════════════════════════════════
+   NÚT LÀM MỚI
+═══════════════════════════════════════════════════════════ */
+function doRefresh() {
+  $('spinIco').classList.add('go');
+  try { localStorage.removeItem(CK); localStorage.removeItem(CTS); } catch (_) {}
+  loadAll().finally(function() { setTimeout(function() { $('spinIco').classList.remove('go'); }, 900); });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   THANH TIẾN TRÌNH
+═══════════════════════════════════════════════════════════ */
+function progress(pct) {
+  var el = $('pbar');
+  if (!el) return;
+  el.style.width   = pct + '%';
+  el.style.opacity = pct === 0 ? '0' : '1';
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TIỆN ÍCH
+═══════════════════════════════════════════════════════════ */
+function $(id) { return document.getElementById(id); }
+
+function san(s) {
+  return String(s || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function fmtDate(d) {
+  if (!d) return '—';
+  var dt = new Date(d);
+  if (isNaN(dt)) return String(d).slice(0, 10);
+  return dt.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+
+function toast(msg) {
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 4000);
+}
+</script>
+</body>
+</html>
